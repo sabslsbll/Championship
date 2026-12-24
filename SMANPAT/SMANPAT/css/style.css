@@ -1,0 +1,945 @@
+
+:root {
+    --dark: #392317;
+    --brown: #68452b;
+    --brown-light: #936b43;
+    --gold: #c69a50;
+    --yellow: #e8c77d;
+    --cream: #f8f0df;
+    --white: #fffaf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 17px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(57, 35, 23, .96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232, 199, 125, .3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--yellow);
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+}
+
+.nav-button {
+    border: 1px solid var(--gold);
+    padding: 10px 19px;
+    border-radius: 30px;
+    color: var(--yellow) !important;
+}
+
+.menu-toggle {
+    display: none;
+    color: var(--yellow);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 750px;
+    padding: 130px 8% 80px;
+    background:
+        radial-gradient(circle at 75% 45%, rgba(198,154,80,.19), transparent 35%),
+        linear-gradient(120deg, #392317, #604029 65%, #3c2619);
+    color: var(--white);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(232,199,125,.25);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(232,199,125,.13);
+    font-size: 350px;
+    right: -50px;
+    bottom: -100px;
+}
+
+.hero-content {
+    width: 55%;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--yellow);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--yellow);
+    text-shadow: 3px 4px 10px rgba(0,0,0,.3);
+}
+
+.hero h1 span {
+    color: var(--white);
+    display: block;
+    font-size: .57em;
+    letter-spacing: 7px;
+    margin-top: 10px;
+}
+
+.hero h1 .year {
+    font-size: 18px;
+    margin-top: 20px;
+    color: var(--yellow);
+}
+
+.hero-description {
+    max-width: 490px;
+    color: #e7d8c0;
+    font-size: 14px;
+    line-height: 2;
+    margin: 27px 0 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 27px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    transition: .3s;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    border: 1px solid var(--gold);
+}
+
+.btn-outline {
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.hero-image {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: min(100%, 480px);
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,.25));
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* ORNAMENT */
+
+.ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 30px 0;
+    color: var(--gold);
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+    content: "";
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* SECTION */
+
+section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading small {
+    color: var(--brown-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 13px 0;
+    color: var(--dark);
+}
+
+.section-heading p {
+    color: #806b56;
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--white);
+    position: relative;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 2.1;
+    color: #725a43;
+    font-size: 14px;
+}
+
+.about-highlight {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: 1px solid var(--gold);
+    color: var(--brown);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* COMPETITIONS */
+
+.competitions {
+    background:
+        linear-gradient(rgba(248,240,223,.94), rgba(248,240,223,.96)),
+        repeating-linear-gradient(45deg, transparent 0 15px, #c69a50 15px 16px);
+}
+
+.competition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.competition-card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid #dfc99f;
+    padding: 32px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.competition-card::before {
+    content: "✦";
+    position: absolute;
+    right: 15px;
+    top: 0;
+    font-size: 95px;
+    color: rgba(198,154,80,.12);
+    pointer-events: none;
+}
+
+.competition-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(83,54,29,.13);
+    border-color: var(--gold);
+}
+
+.card-number {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.competition-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    margin: 15px 0 20px;
+    color: var(--dark);
+}
+
+.competition-subtitle {
+    font-size: 11px;
+    color: #806b56;
+    margin-top: -10px;
+}
+
+.competition-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 13px 0;
+    font-size: 12px;
+    color: #755d45;
+}
+
+.info-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0e2c5;
+    border-radius: 50%;
+    color: var(--brown);
+    flex-shrink: 0;
+}
+
+.competition-info strong {
+    display: block;
+    color: var(--dark);
+    font-size: 12px;
+}
+
+.card-line {
+    height: 1px;
+    background: #e8d8bb;
+    margin: 22px 0;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.card-buttons .btn {
+    padding: 11px 17px;
+    font-size: 10px;
+}
+
+.btn-brown {
+    background: var(--brown);
+    color: white;
+}
+
+.btn-light {
+    border: 1px solid var(--gold);
+    color: var(--brown);
+}
+
+/* GUIDE */
+
+.guide {
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    position: relative;
+}
+
+.guide .section-heading h2 {
+    color: var(--yellow);
+}
+
+.guide .section-heading p,
+.guide .section-heading small {
+    color: #d5bd96;
+}
+
+.guide-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.guide-content p {
+    color: #dfcfb6;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--white);
+    text-align: center;
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 25px;
+    background: var(--cream);
+    border: 1px solid #e2c99a;
+}
+
+.contact-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: #806b56;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #29190f;
+    color: #e7d8c0;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--yellow);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 11px;
+    color: #bba78b;
+    line-height: 2;
+}
+
+.footer-social {
+    margin: 20px 0;
+}
+
+.footer-social a {
+    color: var(--yellow);
+    text-decoration: none;
+    font-size: 12px;
+    border: 1px solid var(--gold);
+    padding: 9px 20px;
+    border-radius: 30px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media(max-width: 850px) {
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 130px 7% 60px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .hero-image img {
+        width: min(80%, 370px);
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width: 600px) {
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .competition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .competition-card {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero h1 span {
+        letter-spacing: 4px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .card-buttons .btn {
+        flex: 1;
+    }
+}
+nav.scrolled {
+    background: rgba(41, 25, 15, 0.99);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.about,
+.competitions,
+.guide,
+.contact {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.about::before,
+.competitions::before,
+.guide::before,
+.contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .45;
+
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 18px,
+            rgba(198,154,80,.13) 18px 20px,
+            transparent 20px 36px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 18px,
+            rgba(147,107,67,.10) 18px 20px,
+            transparent 20px 36px
+        );
+}
+
+/* BERANDA - Nuansa Siger dan emas Lampung */
+.hero {
+    background:
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(232,199,125,.22),
+            transparent 35%
+        ),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 35px,
+            rgba(232,199,125,.035) 35px 37px
+        ),
+        linear-gradient(
+            120deg,
+            #29190f,
+            #68452b 55%,
+            #392317
+        );
+}
+
+/* Ornamen dekoratif hero */
+.hero::after {
+    content: "✧";
+    color: rgba(232,199,125,.15);
+    font-size: 350px;
+    right: -40px;
+    bottom: -100px;
+    text-shadow:
+        0 0 30px rgba(198,154,80,.15);
+}
+
+/* TENTANG - Tekstur kain Tapis */
+.about {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(198,154,80,.16),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #fffaf0,
+            #f4e8d1
+        );
+}
+
+.about::before {
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 14px,
+            rgba(198,154,80,.16) 14px 16px,
+            transparent 16px 28px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 14px,
+            rgba(104,69,43,.09) 14px 16px,
+            transparent 16px 28px
+        );
+    opacity: .5;
+}
+
+/* CABANG LOMBA - Motif geometris tradisional */
+.competitions {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(198,154,80,.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f0df,
+            #ead9b9
+        );
+}
+
+.competitions::before {
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 20px,
+            rgba(147,107,67,.12) 20px 22px,
+            transparent 22px 40px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 20px,
+            rgba(198,154,80,.18) 20px 22px,
+            transparent 22px 40px
+        );
+    opacity: .5;
+}
+
+/* Kartu lomba tetap bersih dan mudah dibaca */
+.competition-card {
+    background: rgba(255,250,240,.96);
+    backdrop-filter: blur(5px);
+}
+
+/* JUKNIS - Nuansa cokelat dan emas */
+.guide {
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(198,154,80,.22),
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 22px,
+            rgba(232,199,125,.07) 22px 24px,
+            transparent 24px 44px
+        ),
+        linear-gradient(
+            135deg,
+            #29190f,
+            #68452b,
+            #392317
+        );
+}
+
+.guide::before {
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 18px,
+            rgba(232,199,125,.12) 18px 20px,
+            transparent 20px 36px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 18px,
+            rgba(232,199,125,.08) 18px 20px,
+            transparent 20px 36px
+        );
+    opacity: .5;
+}
+
+/* KONTAK - Nuansa alam dan budaya Lampung */
+.contact {
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(198,154,80,.20),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f0df,
+            #e9d7b6
+        );
+}
+
+.contact::before {
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 16px,
+            rgba(104,69,43,.12) 16px 18px,
+            transparent 18px 32px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 16px,
+            rgba(198,154,80,.16) 16px 18px,
+            transparent 18px 32px
+        );
+    opacity: .4;
+}
+
+/* Kotak kontak tetap menonjol */
+.contact-box {
+    background: rgba(248,240,223,.94);
+    backdrop-filter: blur(5px);
+}
+
+/* FOOTER - Ornamen tradisional */
+footer {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 15px,
+            rgba(232,199,125,.09) 15px 17px,
+            transparent 17px 30px
+        ),
+        linear-gradient(
+            135deg,
+            #29190f,
+            #392317
+        );
+    border-top: 3px solid var(--gold);
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .hero::after {
+        font-size: 200px;
+        right: -35px;
+        bottom: -55px;
+    }
+
+    .about::before,
+    .competitions::before,
+    .guide::before,
+    .contact::before {
+        opacity: .3;
+    }
+}
+
+.about {
+    background-image:
+        linear-gradient(
+            rgba(255,250,240,.88),
+            rgba(255,250,240,.91)
+        ),
+        url("../assets/batik.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* MOTIF TAPIS - CABANG PERLOMBAAN */
+.competitions {
+    background-image:
+        linear-gradient(
+            rgba(248,240,223,.91),
+            rgba(248,240,223,.94)
+        ),
+        url("../assets/batik.png");
+
+    background-size: 480px auto;
+    background-position: center;
+    background-repeat: repeat;
+}
+
+/* SIGER - PETUNJUK TEKNIS */
+.guide {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.guide {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.guide::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+
+    width: 1110px;
+    height: 1110px;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    background-image: url("../assets/siger lampung.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: .20;
+}
+
+/* Konten tetap berada di depan Siger */
+.guide > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .guide::after {
+        width: 350px;
+        height: 350px;
+        opacity: .15;
+    }
+}
